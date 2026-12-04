@@ -3,7 +3,7 @@
 -- campos permitidos; desligar ou apagar a ficha derruba o link.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(19);
+select plan(21);
 
 insert into auth.users (id, email, aud, role) values
   ('eeeeeeee-0000-0000-0000-000000000001', 'dona@teste.dev', 'authenticated', 'authenticated'),
@@ -15,7 +15,7 @@ set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"eeeeeeee-0000-0000-0000-000000000001","role":"authenticated"}', true);
 insert into public.character (id, data) values ('ce000000-0000-0000-0000-000000000001',
   '{"name":"Sadira","level":3,"playerName":"Fulana","campaignID":"x","campoNovo":"segredo",
-    "backgroundHistory":"nasceu em Tyr","treasure":{"gold":9},
+    "backgroundHistory":"nasceu em Tyr","companions":[{"id":"k","name":"Bruno","hitPointsMax":20,"hitPointsCurrent":12}],"treasure":{"gold":9},
     "page2MagicItems":[{"id":"a","name":"Ring of Protection +2 of the Veiled Queen","quantity":1},
       {"id":"b","name":"Bracers of Defense (AC 6)","quantity":1},{"id":"c","name":"Potion of Healing","quantity":3},
       {"id":"d","name":"Cloak of Protection +1","quantity":1,"worn":false},{"id":"e","name":"Heirloom Amulet","quantity":1,"acBonus":1}],
@@ -45,6 +45,7 @@ select is(public.shared_character(current_setting('teste.token')) #>> '{characte
 select ok(not (public.shared_character(current_setting('teste.token')) -> 'character') ?| array['playerName','campaignID','campoNovo','backgroundHistory'],
   'sem nome do jogador, campanha, campo fora da lista nem história desligada');
 select is(public.shared_character(current_setting('teste.token')) #>> '{character,treasure,gold}', '9', 'equipamento ligado aparece');
+select is(public.shared_character(current_setting('teste.token')) #>> '{character,companions,0,name}', 'Bruno', 'os companheiros animais aparecem');
 select ok(not (public.shared_character(current_setting('teste.token')) #> '{character,psionics}') ? 'uses', 'sem o registro de usos');
 select is(public.shared_character(current_setting('teste.token')) #>> '{spellSheet,title}', 'Dia 2', 'a folha de magia mais recente');
 select ok(not (public.shared_character(current_setting('teste.token')) -> 'spellSheet') ?| array['inkNotes','sessionID'], 'sem tinta nem sessão');
@@ -55,6 +56,7 @@ select set_config('request.jwt.claims', '{"sub":"eeeeeeee-0000-0000-0000-0000000
 select public.share_character('ce000000-0000-0000-0000-000000000001', false, false);
 set local role service_role;
 select ok(not (public.shared_character(current_setting('teste.token')) -> 'character') ?| array['treasure','page2MagicItems'], 'equipamento oculto não sai');
+select is(public.shared_character(current_setting('teste.token')) #>> '{character,companions,0,hitPointsCurrent}', '12', 'mesmo sem equipamento e história');
 select is(public.shared_character(current_setting('teste.token')) -> 'acItems',
   '[{"id":"a","name":"Ring of Protection +2","quantity":1},{"id":"b","name":"Bracers of Defense AC 6","quantity":1},{"id":"e","name":"Item","quantity":1,"acBonus":1}]'::jsonb,
   'para a CA, só os itens de proteção em uso, sem o nome de verdade');

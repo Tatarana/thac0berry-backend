@@ -63,7 +63,7 @@ indicado.
 | `custom_magic_item` | quem criou (mestre ou jogador) | o dono; o mestre da campanha; os membros, se compartilhado | o dono | só na web (itens mágicos criados; a ficha guarda uma cópia curta) |
 | `encounter_view` | encontro (mestre) | membros da campanha | o mestre, só pelas funções | só na web (vista filtrada do encontro para os jogadores, Combat Tracker ao vivo) |
 | `combat_message` | encontro e personagem | o mestre da campanha e quem fala pelo personagem | só pelas funções: manda quem pode, aceita quem recebe | só na web (Combat Tracker interativo) |
-| `character_share` | dono do personagem | o dono; o visitante só pela função `shared-character`, com o código do link | o dono, só pelas funções | só na web (compartilhar a ficha sem login: campos de uma lista permitida; nunca caderno, campanha ou nome do jogador; equipamento e história à escolha) |
+| `character_share` | dono do personagem | o dono; o visitante só pela função `shared-character`, com o código do link | o dono, só pelas funções | só na web (compartilhar a ficha sem login: campos de uma lista permitida, companheiros animais incluídos; nunca caderno, campanha ou nome do jogador; equipamento e história à escolha) |
 
 **Acesso temporário (Q1):** quando um jogador falta, o mestre concede a outro jogador
 acesso de edição à ficha do ausente (`character_grant`). O acesso vale até o mestre
