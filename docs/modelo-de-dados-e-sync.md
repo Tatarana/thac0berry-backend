@@ -101,6 +101,7 @@ create table campaign (
   name text not null, started_date date, notes text, is_archived bool default false,
   enabled_settings text[],            -- null = todas as ambientações
   coins_have_weight bool not null default false, -- regra de carga: 50 moedas = 1 lb (2026-12-30)
+  player_option_movement bool not null default false, -- movimento do Combat & Tactics (2026-12-31)
   /* colunas de sincronização */ );
 
 create table campaign_member (
