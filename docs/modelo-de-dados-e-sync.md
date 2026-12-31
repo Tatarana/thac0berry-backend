@@ -100,6 +100,7 @@ create table campaign (
   id uuid primary key, owner_id uuid not null references auth.users,
   name text not null, started_date date, notes text, is_archived bool default false,
   enabled_settings text[],            -- null = todas as ambientações
+  coins_have_weight bool not null default false, -- regra de carga: 50 moedas = 1 lb (2026-12-30)
   /* colunas de sincronização */ );
 
 create table campaign_member (
